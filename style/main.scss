@@ -580,3 +580,70 @@ hr {
 html {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
+
+/* Dark mode: follows the system appearance */
+@media (prefers-color-scheme: dark) {
+  html, body {
+    background: #1f1c19;
+    color: #d6cdc4;
+  }
+
+  a {
+    color: #d6cdc4;
+  }
+
+  hr {
+    border-bottom-color: #3f3832;
+  }
+
+  .score-container, .best-container {
+    background: #3a332c;
+  }
+
+  .score-container:after, .best-container:after {
+    color: #c9bdb0;
+  }
+
+  .score-container .score-addition, .best-container .score-addition {
+    color: rgba(214, 205, 196, 0.9);
+  }
+
+  .restart-button, .undo-button, .game-container .game-message a {
+    background: #8f7a66;
+    color: #f9f6f2;
+  }
+
+  .game-container {
+    background: #3a332c;
+  }
+
+  .grid-cell {
+    background: #463e36;
+  }
+
+  .tile .tile-inner {
+    color: #f9f6f2;
+  }
+
+  .tile.tile-2 .tile-inner { background: #665b50; }
+  .tile.tile-4 .tile-inner { background: #7d6d5c; }
+  .tile.tile-8 .tile-inner { background: #a8602f; }
+  .tile.tile-16 .tile-inner { background: #bb5530; }
+  .tile.tile-32 .tile-inner { background: #cc4a35; }
+  .tile.tile-64 .tile-inner { background: #de4228; }
+  .tile.tile-128 .tile-inner { background: #c9a443; color: #1f1b16; }
+  .tile.tile-256 .tile-inner { background: #d4ad3f; color: #1f1b16; }
+  .tile.tile-512 .tile-inner { background: #dfb63b; color: #1f1b16; }
+  .tile.tile-1024 .tile-inner { background: #e9bf36; color: #1f1b16; }
+  .tile.tile-2048 .tile-inner { background: #f4c932; color: #1f1b16; }
+  .tile.tile-super .tile-inner { background: #ffe38a; color: #1f1b16; }
+
+  .game-container .game-message {
+    background: rgba(31, 28, 25, 0.6);
+  }
+
+  .game-container .game-message.game-won {
+    background: rgba(42, 34, 16, 0.6);
+    color: #f9f6f2;
+  }
+}
