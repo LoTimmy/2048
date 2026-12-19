@@ -469,7 +469,21 @@ hr {
 }
 
 .undo-button {
-  margin-right: 5px;
+  width: 40px;
+  padding: 0;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    pointer-events: none; // Clicks always land on the button itself
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
   &.disabled {
     opacity: .4;
@@ -521,14 +535,14 @@ hr {
 
   // Show intro and restart button side by side
   .game-intro {
-    width: 55%;
+    width: calc(55% - 46px); // Leave room for the 40px undo button
     display: block;
     box-sizing: border-box;
     line-height: 1.65;
   }
 
-  .restart-button, .undo-button {
-    width: 20%;
+  .restart-button {
+    width: 42%;
     padding: 0;
     display: block;
     box-sizing: border-box;
@@ -536,7 +550,8 @@ hr {
   }
 
   .undo-button {
-    margin-right: 2%;
+    margin-top: 2px;
+    margin-right: 6px;
   }
 
   // Render the game field at the right width
