@@ -3,6 +3,7 @@ function HTMLActuator() {
   this.scoreContainer   = document.querySelector(".score-container");
   this.bestContainer    = document.querySelector(".best-container");
   this.messageContainer = document.querySelector(".game-message");
+  this.undoButton       = document.querySelector(".undo-button");
 
   this.score = 0;
 }
@@ -23,6 +24,7 @@ HTMLActuator.prototype.actuate = function (grid, metadata) {
 
     self.updateScore(metadata.score);
     self.updateBestScore(metadata.bestScore);
+    self.updateUndoButton(metadata.canUndo);
 
     if (metadata.terminated) {
       if (metadata.over) {
@@ -122,6 +124,12 @@ HTMLActuator.prototype.updateScore = function (score) {
 
 HTMLActuator.prototype.updateBestScore = function (bestScore) {
   this.bestContainer.textContent = bestScore;
+};
+
+HTMLActuator.prototype.updateUndoButton = function (canUndo) {
+  // classList polyfill has no toggle(token, force), so add/remove explicitly
+  this.undoButton.classList[canUndo ? "remove" : "add"]("disabled");
+  this.undoButton.setAttribute("aria-disabled", String(!canUndo));
 };
 
 HTMLActuator.prototype.message = function (won) {
