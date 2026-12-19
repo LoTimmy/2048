@@ -531,7 +531,19 @@ hr {
   float: right; }
 
 .undo-button {
-  margin-right: 5px; }
+  width: 40px;
+  padding: 0;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center; }
+  .undo-button svg {
+    pointer-events: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round; }
   .undo-button.disabled {
     opacity: .4;
     cursor: default; }
@@ -564,20 +576,21 @@ hr {
     margin-bottom: 10px; }
 
   .game-intro {
-    width: 55%;
+    width: calc(55% - 46px);
     display: block;
     box-sizing: border-box;
     line-height: 1.65; }
 
-  .restart-button, .undo-button {
-    width: 20%;
+  .restart-button {
+    width: 42%;
     padding: 0;
     display: block;
     box-sizing: border-box;
     margin-top: 2px; }
 
   .undo-button {
-    margin-right: 2%; }
+    margin-top: 2px;
+    margin-right: 6px; }
 
   .game-container {
     margin-top: 17px;
