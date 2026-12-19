@@ -461,11 +461,20 @@ hr {
   margin-bottom: 0;
 }
 
-.restart-button {
+.restart-button, .undo-button {
   @include button;
   display: block;
   text-align: center;
   float: right;
+}
+
+.undo-button {
+  margin-right: 5px;
+
+  &.disabled {
+    opacity: .4;
+    cursor: default;
+  }
 }
 
 .game-explanation {
@@ -518,12 +527,16 @@ hr {
     line-height: 1.65;
   }
 
-  .restart-button {
-    width: 42%;
+  .restart-button, .undo-button {
+    width: 20%;
     padding: 0;
     display: block;
     box-sizing: border-box;
     margin-top: 2px;
+  }
+
+  .undo-button {
+    margin-right: 2%;
   }
 
   // Render the game field at the right width

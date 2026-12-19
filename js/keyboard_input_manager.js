@@ -66,12 +66,20 @@ KeyboardInputManager.prototype.listen = function () {
     if (!modifiers && event.which === 82) {
       self.restart.call(self, event);
     }
+
+    // U or Ctrl/Cmd+Z undoes the last move
+    if ((!modifiers && event.which === 85) ||
+        (event.which === 90 && (event.ctrlKey || event.metaKey) &&
+         !event.altKey && !event.shiftKey)) {
+      self.undo.call(self, event);
+    }
   });
 
   // Respond to button presses
   this.bindButtonPress(".retry-button", this.restart);
   this.bindButtonPress(".restart-button", this.restart);
   this.bindButtonPress(".keep-playing-button", this.keepPlaying);
+  this.bindButtonPress(".undo-button", this.undo);
 
   // Respond to swipe events
   var touchStartClientX, touchStartClientY;
@@ -135,6 +143,11 @@ KeyboardInputManager.prototype.restart = function (event) {
 KeyboardInputManager.prototype.keepPlaying = function (event) {
   event.preventDefault();
   this.emit("keepPlaying");
+};
+
+KeyboardInputManager.prototype.undo = function (event) {
+  event.preventDefault();
+  this.emit("undo");
 };
 
 KeyboardInputManager.prototype.bindButtonPress = function (selector, fn) {

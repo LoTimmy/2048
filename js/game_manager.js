@@ -9,6 +9,7 @@ function GameManager(size, InputManager, Actuator, StorageManager) {
   this.inputManager.on("move", this.move.bind(this));
   this.inputManager.on("restart", this.restart.bind(this));
   this.inputManager.on("keepPlaying", this.keepPlaying.bind(this));
+  this.inputManager.on("undo", this.undo.bind(this));
 
   this.setup();
 }
@@ -31,9 +32,27 @@ GameManager.prototype.isGameTerminated = function () {
   return this.over || (this.won && !this.keepPlaying);
 };
 
+// Go back one move (only one level of undo is kept)
+GameManager.prototype.undo = function () {
+  var state = this.previousState;
+  if (!state) return;
+
+  this.previousState = null;
+  this.grid        = new Grid(state.grid.size, state.grid.cells);
+  this.score       = state.score;
+  this.over        = state.over;
+  this.won         = state.won;
+  this.keepPlaying = state.keepPlaying;
+
+  this.actuator.continueGame(); // Clear the game won/lost message
+  this.actuate();
+};
+
 // Set up the game
 GameManager.prototype.setup = function () {
   var previousState = this.storageManager.getGameState();
+
+  this.previousState = null; // Nothing to undo in a fresh/reloaded game
 
   // Reload the game from a previous game if present
   if (previousState) {
@@ -93,7 +112,8 @@ GameManager.prototype.actuate = function () {
     over:       this.over,
     won:        this.won,
     bestScore:  this.storageManager.getBestScore(),
-    terminated: this.isGameTerminated()
+    terminated: this.isGameTerminated(),
+    canUndo:    !!this.previousState
   });
 
 };
@@ -138,6 +158,7 @@ GameManager.prototype.move = function (direction) {
   var vector     = this.getVector(direction);
   var traversals = this.buildTraversals(vector);
   var moved      = false;
+  var snapshot   = this.serialize(); // Saved for undo if something moves
 
   // Save the current tile positions and remove merger information
   this.prepareTiles();
@@ -180,6 +201,7 @@ GameManager.prototype.move = function (direction) {
   });
 
   if (moved) {
+    this.previousState = snapshot;
     this.addRandomTile();
 
     if (!this.movesAvailable()) {
